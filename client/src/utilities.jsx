@@ -48,3 +48,37 @@ export const userLogOut = async () => {
   alert("Something went wrong and logout failed");
   return null
 };
+
+export const getTasks = async() => {
+    let response = await api.get("tasks/")
+    if (response.status === 200){
+        let tasks = response.data
+        return tasks
+    }
+    alert(response.data)
+    return []
+}
+
+export const createTask = async(taskObj) => {
+    let response = await api.post("tasks/", taskObj)
+    if (response.status === 201){
+        return response.data
+    }
+    alert(response.data)
+    return null
+}
+
+export const updateTask = async(taskObj) => {
+    let response = await api.put(`tasks/${taskObj.id}/`, taskObj)
+    if (response.status === 200){
+        return response.data
+    }
+    alert(response.data)
+    return null
+}
+
+export const deleteTask = async(taskId) => {
+    let response = await api.delete(`tasks/${taskId}/`)
+    alert(response.data)
+    return response.status === 200
+}
